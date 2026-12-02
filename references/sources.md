@@ -2,11 +2,13 @@
 
 2026-12-02에 접속과 실제 공고 게시를 확인한 목록이다. 기관 사이트 구조는 바뀔 수 있다. 링크가 깨졌으면 기관명으로 검색해 새 경로를 찾고 리포트의 '확인 범위'에 적는다. '확인 예시'는 이 채널에서 이런 공고가 실제로 나온다는 근거일 뿐이며, 지금 접수 중이라는 뜻이 아니다.
 
-## 1. 필수 채널 (매 실행)
+## 1. 고정 플랫폼 (매 실행, 삭제·휴면 금지)
+
+이 절의 플랫폼은 갱신 과정에서 목록에서 빼지 않는다. 실패하면 `[확인 불가]`로 적고 주소만 고친다.
 
 | 채널 | 조회 방법 | 비고 |
 |---|---|---|
-| 고용24 | `https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do?srcKeyword=<키워드>&resultCnt=50&sortField=DATE&sortOrderBy=DESC` | 키워드 파라미터는 `srcKeyword`. `keyword`는 필터가 안 걸린다. 공공·새일센터·위탁기관 공고가 가장 많이 모인다. |
+| 고용24 (워크넷) | `https://www.work24.go.kr/wk/a/b/1200/retriveDtlEmpSrchList.do?srcKeyword=<키워드>&resultCnt=50&sortField=DATE&sortOrderBy=DESC` | 워크넷 채용정보는 고용24에서 조회한다. 2026-12-02 기준 `worknet.go.kr`은 접속되지 않았다. 워크넷 주소가 다시 열리면 같은 키워드로 교차 확인한다. 키워드 파라미터는 `srcKeyword`. `keyword`는 필터가 안 걸린다. 공공·새일센터·위탁기관 공고가 가장 많이 모인다. |
 | 사람인 | 키워드: `https://www.saramin.co.kr/zf_user/search/recruit?searchword=<키워드>&recruitSort=reg_dt` / 직종: `https://www.saramin.co.kr/zf_user/jobs/list/job-category?cat_kewd=1946` (직업상담사) | 직종 목록은 태그 노이즈(CS·요양 등)가 많다. 본문 확인 필수. |
 | 잡코리아 | `https://www.jobkorea.co.kr/Search/?stext=<키워드>&tabType=recruit` | URL 정렬 파라미터가 적용되지 않을 수 있다. 화면에서 최신순으로 바꾼다. 쿠키 없는 HTTP 요청은 인코딩 오류가 날 수 있어 브라우저로 읽는다. |
 | 인크루트 | 직업상담 직종: `https://m.incruit.com/jobdb_list/searchjob.asp?cd=16306&ct=1&ty=3` | 전직지원 회사 공고가 종종 올라온다. |
@@ -14,7 +16,23 @@
 | 잡알리오 | `https://job.alio.go.kr/recruit.do` | 공공기관(한국고용정보원, 한국장애인고용공단, 노사발전재단 등). 진행중·등록일순 필터. |
 | 한국직업상담협회 구인정보 | `https://kvoca.org/%EA%B3%A0%EA%B0%9D-%EC%84%BC%ED%84%B0/%EA%B5%AC%EC%9D%B8%EC%A0%95%EB%B3%B4` | 직업상담 직무만 올라오는 전문 게시판. 협회 블로그(blog.naver.com/kvoca2)의 주간 채용 모음도 참고한다. |
 
-키워드는 한 번에 하나씩 넣는다. 최소 세트: 직업상담사, 취업상담사, 취업지원관, 컨설턴트 대학일자리, 국민취업지원제도, 전직지원. 결과가 50건을 넘으면 최신순 첫 페이지와 등록일 기준 범위까지만 읽고 그 범위를 적는다.
+키워드는 한 번에 하나씩 넣는다. 최소 세트: 직업상담사, 직업상담사 1급, 직업상담사 2급, 취업상담사, 취업지원관, 컨설턴트 대학일자리, 국민취업지원제도, 전직지원. 결과가 50건을 넘으면 최신순 첫 페이지와 등록일 기준 범위까지만 읽고 그 범위를 적는다.
+
+### 2차 플랫폼 (고정 플랫폼에 없는 공고를 보완, 갱신 규칙 적용)
+
+| 채널 | 용도 | 확인 결과 (2026-12-02) |
+|---|---|---|
+| 원티드 `https://www.wanted.co.kr/search?query=<키워드>&tab=position` | 스타트업·민간 컨설팅 | 검색 접속됨 |
+| 직행 `https://zighang.com/recruitment` | 고용24·잡코리아 공고 요약 모음. 원문 링크 확인용 | 접속됨 |
+| 하이브레인넷 `https://www.hibrain.net/recruitment/recruits?keyword=<키워드>` | 대학 직원·취업지원 공고 | 접속됨 |
+| 서울시 일자리포털 `https://job.seoul.go.kr/` | 서울 공공 일자리 | 접속됨 (본문은 JS 렌더링, 브라우저로 읽기) |
+| 경기도일자리포털 잡아바 `https://job.gg.go.kr/main/main.do` | 경기 공공 일자리 | 접속됨 |
+| 온통청년 `https://www.youthcenter.go.kr/` | 청년센터·청년정책 채용 | 접속됨 |
+| 알바천국·알바몬 | 단기·시간제 취업상담 직무 | 접속됨. 정규 채용 공고는 대부분 중복 |
+| 캐치, 링커리어, 리멤버 | 기업 HR·전직지원 회사 직무 | 접속됨. 직업상담 직무 비중은 낮음 |
+| 잡플래닛 | 기업 후기(공고 아님) | Cloudflare 403. 공고 수집 채널로 쓰지 않음 |
+
+2차 플랫폼은 3회 실행 연속으로 신규 후보를 하나도 내지 못하면 휴면으로 돌린다.
 
 ## 2. 카테고리별 채용 기관
 
